@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An item for sale in the store",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "classification": { 
+          "type": "string",
+          "enum": ["Standard", "Premium", "Limited", "Refurbished"]
+        },
+        "category": { "type": "string" },
+        "images": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rating": { "type": "number" },
+        "reviews": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "userName": { "type": "string" },
+              "rating": { "type": "number" },
+              "comment": { "type": "string" },
+              "date": { "type": "string" }
+            }
+          }
+        },
+        "stock": { "type": "number" },
+        "discount": { "type": "number" },
+        "isNew": { "type": "boolean" },
+        "isHot": { "type": "boolean" }
+      },
+      "required": ["name", "price", "category", "images", "rating", "stock"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "icon": { "type": "string" },
+        "description": { "type": "string" },
+        "isVisible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "productCount": { "type": "number" }
+      },
+      "required": ["name", "slug", "isVisible", "order"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Store customer",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"] },
+        "paymentMethod": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "totalAmount", "status", "paymentMethod", "shippingAddress"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer feedback on a product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "rating", "comment", "status"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of all products"
+    },
+    "categories": {
+      "schema": "Category",
+      "description": "Product categories"
+    },
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Customer orders"
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Product reviews"
+    }
+  }
+}
